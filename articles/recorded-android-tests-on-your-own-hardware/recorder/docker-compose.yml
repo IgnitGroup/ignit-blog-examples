@@ -1,0 +1,62 @@
+# Records Android instrumentation tests from a container, and serves the reports.
+#
+# Docker can't reach USB devices on macOS, so the devices stay on the host and the
+# container uses the host's adb server (`adb start-server` on the host; Android Studio
+# already runs one). Install the app and its tests from the host first:
+#   (cd ../ToDoApp && ./gradlew :app:installDebug :app:installDebugAndroidTest)
+#
+# Commands run from this folder (from the repository root, add -f recorder/docker-compose.yml).
+#
+# Start the viewer once. It serves every run at http://127.0.0.1:8000/index.html, keeps
+# running in the background and starts again when Docker restarts:
+#   docker compose up -d viewer
+#
+# Record a run; it appears in the viewer while the page is open:
+#   docker compose run --rm recorder \
+#     --instrument com.ignitgroup.todoapp.test/com.ignitgroup.ignitgroup.HiltTestRunner --prepare
+#
+# Stop the viewer: docker compose stop viewer
+#
+# Recordings and reports land in ./recordings next to this file, so they stay on the host
+# when containers are removed or Docker restarts.
+
+x-shared: &shared
+  build: .
+  image: android-test-recorder
+  # Forwards stop signals to the script, so `docker compose stop` doesn't wait 10 s.
+  init: true
+  volumes:
+    - ./recordings:/app/recordings
+    # Use the scripts and page templates from this folder, so edits don't need an image rebuild.
+    - ./record_tests.py:/app/record_tests.py:ro
+    - ./report.py:/app/report.py:ro
+    - ./server.py:/app/server.py:ro
+    - ./templates:/app/templates:ro
+    # The host's time zone, so run folders are named in local time rather than UTC.
+    # (macOS and Linux; remove this line on Windows.)
+    - /etc/localtime:/etc/localtime:ro
+
+services:
+  recorder:
+    <<: *shared
+    environment:
+      # adb client in the container -> adb server on the host
+      ADB_SERVER_SOCKET: tcp:host.docker.internal:5037
+      # scrcpy reaches its tunnel through the host as well (see record_tests.py)
+      SCRCPY_TUNNEL_HOST: host.docker.internal
+      # Printed at the end of a run: the viewer service serves the new report there
+      VIEWER_URL: http://127.0.0.1:8000
+    extra_hosts:
+      # Docker Desktop defines host.docker.internal already; this adds it on Linux.
+      - "host.docker.internal:host-gateway"
+
+  viewer:
+    <<: *shared
+    command: ["--serve", "recordings"]
+    environment:
+      # Listen on all interfaces inside the container, so the published port reaches it
+      SERVE_BIND: 0.0.0.0
+    ports:
+      # Published on the host's localhost only, not on the network
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped

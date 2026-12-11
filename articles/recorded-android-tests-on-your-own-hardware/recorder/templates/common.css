@@ -1,0 +1,172 @@
+/* Shared by report.html and index.html. Each page inlines its CSS when it is written,
+   so a run folder stays self-contained when it is moved or zipped. */
+
+:root {
+  --bg: #f6f7f9;
+  --card: #fff;
+  --text: #1b1f24;
+  --muted: #5d6670;
+  --line: #e2e5e9;
+  --accent: #1f5fd1;
+  --pass: #1e7a3c;
+  --pass-bg: #e5f4ea;
+  --fail: #b3261e;
+  --fail-bg: #fbe7e6;
+  --skip: #6b6f76;
+  --skip-bg: #eceef1;
+}
+
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg: #121417;
+    --card: #1b1e23;
+    --text: #e6e8eb;
+    --muted: #9aa3ad;
+    --line: #2c3138;
+    --accent: #7aa7ff;
+    --pass: #6fd08c;
+    --pass-bg: #173322;
+    --fail: #ff8a80;
+    --fail-bg: #3a1a19;
+    --skip: #aab0b8;
+    --skip-bg: #262a30;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.file-note {
+  margin: -12px 0 24px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--skip-bg);
+  font-size: 13px;
+}
+
+.file-note code {
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.summary {
+  margin: 0 0 24px;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill.passed {
+  color: var(--pass);
+  background: var(--pass-bg);
+}
+
+.pill.failed,.pill.error,.pill.crashed {
+  color: var(--fail);
+  background: var(--fail-bg);
+}
+
+.pill.ignored {
+  color: var(--skip);
+  background: var(--skip-bg);
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.warn {
+  color: var(--fail);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th,td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+td.num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.test-class {
+  color: var(--muted);
+  font-size: 12px;
+}

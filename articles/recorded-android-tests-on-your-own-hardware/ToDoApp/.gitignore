@@ -1,0 +1,64 @@
+# --- Build output -------------------------------------------------------------
+build/
+out/
+/captures
+.externalNativeBuild/
+.cxx/
+
+# Folders whose name ends with "release" (e.g. app/release/ with signed APKs/AABs,
+# or custom output folders like prodRelease/)...
+*release/
+# ...but never source sets such as src/release/ or src/prodRelease/.
+!**/src/*release/
+!**/src/*Release/
+
+# Packaged artifacts
+*.apk
+*.aab
+*.ap_
+output-metadata.json
+
+# Dex / class files
+*.dex
+*.class
+
+# --- Gradle / Kotlin -----------------------------------------------------------
+.gradle/
+.kotlin/
+# Keep the wrapper so the project builds without a local Gradle install
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- Local configuration (machine-specific, never commit) ------------------------
+local.properties
+*.log
+
+# --- Signing and secrets ---------------------------------------------------------
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# --- Android Studio / IntelliJ ---------------------------------------------------
+*.iml
+*.ipr
+*.iws
+# Ignore the IDE folder, but keep the settings worth sharing with the team
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+!.idea/runConfigurations/
+!.idea/dictionaries/
+
+# Navigation editor temp files
+.navigation/
+
+# Lint / profiling / test output outside build/
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+*.hprof
+
+# --- OS files ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db

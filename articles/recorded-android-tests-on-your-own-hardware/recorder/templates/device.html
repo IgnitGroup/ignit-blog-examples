@@ -1,0 +1,31 @@
+<section class="device-panel" id="${dev_id}" aria-labelledby="${dev_id}-title">
+  <a class="back" href="#devices">← All devices</a>
+  <h2 id="${dev_id}-title">${name}</h2>
+  <p class="muted" style="margin:-8px 0 8px">${meta}</p>
+  <div class="counts">${pills}</div>
+  ${run_error}
+
+  <section class="block" aria-labelledby="${dev_id}-rec">
+    <h3 id="${dev_id}-rec">Complete recording</h3>
+    <div class="recording">
+      <video id="${video_id}" data-full controls preload="metadata" src="${src}"></video>
+      <dl>
+        <dt>Length</dt><dd>${length}</dd>
+        <dt>Tests</dt><dd>${test_count}</dd>
+        <dt>Timing</dt><dd>${calibration}</dd>
+        <dt>Stopped via</dt><dd>${stop}</dd>
+        <dt>Download</dt><dd>${downloads}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="${dev_id}-tests">
+    <h3 id="${dev_id}-tests">Tests</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Test</th><th>Status</th><th>Test time</th><th>In recording</th><th>Video</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </section>
+</section>
