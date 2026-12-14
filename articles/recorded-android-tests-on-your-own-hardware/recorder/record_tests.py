@@ -199,14 +199,15 @@ class Recorder:
                   "running without timing markers")
             return
         time.sleep(self.MARKER_GAP_S)  # Settings stays on screen at least this long
-        self.t_home = time.monotonic()
         try:
             adb(self.serial, "shell", "input", "keyevent", "KEYCODE_HOME", timeout=10)
         except subprocess.TimeoutExpired:
             print(f"[{self.serial}] WARNING: the Home key press did not return within 10 s; "
                   "running without timing markers")
-            self.t_home = None
             return
+        # Taken once the key is injected, not before the call: the adb round trip would
+        # otherwise make every clip start that much late.
+        self.t_home = time.monotonic()
         time.sleep(2.0)
 
     def video_time(self, t_monotonic):
@@ -253,8 +254,9 @@ class Recorder:
         The video starts with its first frame, somewhere between scrcpy connecting and
         Settings opening. So the Home change is at least MARKER_GAP_S into the video and at
         most (t_home - t_connect) into it; it is the last scene change in that window (the
-        Settings window opening can fall inside it too, but comes before Home). Accuracy is
-        roughly the time Home takes to render (~0.1-0.4 s).
+        Settings window opening can fall inside it too, but comes before Home). The error is
+        one-way: Home is drawn after t_home, so clips can run up to that render time late
+        (~0.1-0.4 s).
         """
         if self.t_home is None:
             return
