@@ -33,10 +33,10 @@ Placeholders use Python's `string.Template` syntax (`${name}`). The CSS and JS a
 ## Requirements
 
 - Python 3.8 or newer (standard library only)
-- `adb`, `scrcpy` (2.x or newer, tested with 5.0), `ffmpeg` and `ffprobe` on your PATH
+- `adb`, `scrcpy` (2.5 or newer, tested with 5.0), `ffmpeg` and `ffprobe` on your PATH
 - Or Docker, which provides all of them
 
-Tested on macOS, natively and in Docker (Debian Linux). Windows should work but is untested.
+Tested on macOS, natively and in Docker (Debian Linux). It has a code path for Windows, but we haven't tested it there.
 
 ## Usage
 

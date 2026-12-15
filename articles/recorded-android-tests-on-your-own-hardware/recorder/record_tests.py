@@ -5,7 +5,7 @@ devices, record each device with scrcpy (one recording per device per run),
 timestamp every test start/end, then cut per-test clips with ffmpeg and
 generate an HTML report.
 
-Requirements on PATH: adb, scrcpy (2.x or newer; tested with 5.0), ffmpeg + ffprobe,
+Requirements on PATH: adb, scrcpy (2.5 or newer; tested with 5.0), ffmpeg + ffprobe,
 Python 3.8+.
 
 Before the tests start, each device briefly opens Settings and returns Home. These two

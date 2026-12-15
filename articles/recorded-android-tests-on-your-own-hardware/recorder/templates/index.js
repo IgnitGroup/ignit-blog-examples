@@ -33,9 +33,11 @@ function lastFailed(f) {
 function render(data) {
   const results = data.runs.reduce((n, r) => n + Object.values(r.counts).reduce((a, b) => a + b, 0), 0);
   $('stats').replaceChildren(...[
-    [data.runs.length, 'runs'], [data.devices, 'devices'], [results, 'test results'],
-    [data.unstable.length, 'tests failed at least once'],
-  ].map(([n, label]) => el('span', { className: 'stat' }, el('b', {}, String(n)), el('span', { className: 'muted' }, label))));
+    [data.runs.length, 'run', 'runs'], [data.devices, 'device', 'devices'],
+    [results, 'test result', 'test results'],
+    [data.unstable.length, 'test failed at least once', 'tests failed at least once'],
+  ].map(([n, one, many]) => el('span', { className: 'stat' },
+    el('b', {}, String(n)), el('span', { className: 'muted' }, n === 1 ? one : many))));
 
   $('runs').replaceChildren(...data.runs.map((r) => el('tr', {},
     el('td', {},
