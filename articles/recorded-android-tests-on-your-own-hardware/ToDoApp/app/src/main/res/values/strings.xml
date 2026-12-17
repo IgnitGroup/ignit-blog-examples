@@ -1,0 +1,78 @@
+<resources>
+    <string name="app_name">ToDoApp</string>
+
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_more_options">More options</string>
+
+    <!-- Priority and dates -->
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="due_today">Today</string>
+    <string name="due_tomorrow">Tomorrow</string>
+    <string name="due_yesterday">Yesterday</string>
+
+    <!-- Task list -->
+    <string name="task_list_title">My tasks</string>
+    <string name="task_list_new_task">New task</string>
+    <string name="task_list_clear_completed">Clear completed</string>
+    <string name="task_list_progress">%1$d of %2$d completed</string>
+    <string name="task_list_progress_all_done">All tasks completed. Nice work!</string>
+    <string name="task_list_progress_none">Let\'s get started</string>
+    <string name="filter_all">All · %1$d</string>
+    <string name="filter_active">Active · %1$d</string>
+    <string name="filter_completed">Done · %1$d</string>
+    <string name="task_deleted">Task \"%1$s\" deleted</string>
+    <plurals name="tasks_cleared">
+        <item quantity="one">%1$d completed task cleared</item>
+        <item quantity="other">%1$d completed tasks cleared</item>
+    </plurals>
+    <string name="clear_completed_dialog_title">Clear completed tasks?</string>
+    <plurals name="clear_completed_dialog_message">
+        <item quantity="one">%1$d completed task will be permanently deleted.</item>
+        <item quantity="other">%1$d completed tasks will be permanently deleted.</item>
+    </plurals>
+    <string name="empty_all_title">No tasks yet</string>
+    <string name="empty_all_message">Tap \"New task\" to add your first to-do.</string>
+    <string name="empty_active_title">You\'re all caught up</string>
+    <string name="empty_active_message">There are no open tasks. Enjoy the free time.</string>
+    <string name="empty_completed_title">Nothing completed yet</string>
+    <string name="empty_completed_message">Completed tasks will show up here.</string>
+
+    <!-- Task detail -->
+    <string name="task_detail_title">Task details</string>
+    <string name="task_detail_no_description">No description</string>
+    <string name="task_detail_due">Due</string>
+    <string name="task_detail_no_due_date">No due date</string>
+    <string name="task_detail_priority">Priority</string>
+    <string name="task_detail_created">Created</string>
+    <string name="task_detail_status_completed">Completed</string>
+    <string name="task_detail_status_active">In progress</string>
+    <string name="task_detail_mark_complete">Mark as complete</string>
+    <string name="task_detail_mark_active">Mark as active</string>
+    <string name="task_detail_not_found_title">Task not found</string>
+    <string name="task_detail_not_found_message">It may have been deleted.</string>
+    <string name="delete_dialog_title">Delete task?</string>
+    <string name="delete_dialog_message">\"%1$s\" will be permanently deleted.</string>
+
+    <!-- Add / edit task -->
+    <string name="add_task_title">New task</string>
+    <string name="edit_task_title">Edit task</string>
+    <string name="field_title">Title</string>
+    <string name="field_title_placeholder">What needs to be done?</string>
+    <string name="field_title_error">Title is required</string>
+    <string name="field_description">Description</string>
+    <string name="field_description_placeholder">Add details (optional)</string>
+    <string name="field_priority">Priority</string>
+    <string name="field_due_date">Due date</string>
+    <string name="field_due_date_none">Set a due date</string>
+    <string name="field_due_date_clear">Remove due date</string>
+    <string name="date_picker_confirm">OK</string>
+    <string name="save_task">Save task</string>
+</resources>

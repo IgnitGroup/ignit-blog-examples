@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App theme. Compose draws the UI; this only sets the window background so there is no
+         white flash between the splash screen and the first Compose frame. -->
+    <style name="Theme.ToDoApp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/app_background</item>
+    </style>
+
+    <!-- Launch theme for the AndroidX SplashScreen API. installSplashScreen() replaces it
+         with postSplashScreenTheme. -->
+    <style name="Theme.ToDoApp.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_icon</item>
+        <item name="windowSplashScreenAnimationDuration">700</item>
+        <item name="postSplashScreenTheme">@style/Theme.ToDoApp</item>
+    </style>
+</resources>

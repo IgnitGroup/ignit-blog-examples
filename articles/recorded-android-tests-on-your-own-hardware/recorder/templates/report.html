@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test run ${run_name}</title>
+<style>
+${css}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← All runs</a>
+  <h1>Test run ${run_name}</h1>
+  <p class="muted summary">${summary}</p>
+  <p class="file-note" hidden>Opened from disk, so Download opens clips instead of saving them.
+    Serve the report to download: <code>python3 record_tests.py --serve ${run_dir}</code></p>
+
+  <section id="devices" aria-labelledby="devices-title">
+    <h2 id="devices-title">Devices</h2>
+    <ul class="device-list">${device_cards}</ul>
+  </section>
+${device_sections}
+</main>
+
+<dialog id="clip-dialog" aria-label="Test clip">
+  <header>
+    <strong class="clip-title"></strong>
+    <form method="dialog"><button>Close</button></form>
+  </header>
+  <video controls playsinline></video>
+</dialog>
+
+<dialog id="stack-dialog" class="stack-dialog" aria-labelledby="stack-title">
+  <header>
+    <strong id="stack-title"></strong>
+    <div class="buttons">
+      <button type="button" class="copy">Copy</button>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+  </header>
+  <pre></pre>
+</dialog>
+
+<script>
+${js}
+</script>
+</body>
+</html>

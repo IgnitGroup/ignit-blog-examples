@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test runs</title>
+<style>
+${css}
+</style>
+</head>
+<body>
+<main>
+  <h1>Test runs</h1>
+  <p class="muted" id="updated" style="margin:0 0 12px;font-size:12px"></p>
+  <p class="file-note" id="file-note" hidden>This page lists the runs it gets from the server.
+    Serve the recordings folder to see them: <code>python3 record_tests.py --serve recordings</code></p>
+  <p class="file-note" id="error" hidden>Can't reach the server. Is <code>--serve</code> still running?</p>
+  <p class="summary" id="stats"></p>
+
+  <section class="block">
+    <h3>Runs</h3>
+    <div class="table-wrap">
+      <table class="runs">
+        <thead><tr><th>Run</th><th>Devices</th><th>Results</th><th>Duration</th><th>Mode</th></tr></thead>
+        <tbody id="runs"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="no-runs" hidden style="margin:0">No runs yet.</p>
+  </section>
+
+  <section class="block">
+    <h3>Tests that failed at least once</h3>
+    <div class="table-wrap">
+      <table class="unstable" id="unstable-table" hidden>
+        <thead><tr><th>Test</th><th>Failed</th><th>Pattern</th><th>Where (failures)</th><th>Last failed</th></tr></thead>
+        <tbody id="unstable"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="no-unstable" hidden style="margin:0">None: every test passed in every run.</p>
+  </section>
+</main>
+<script>
+${js}
+</script>
+</body>
+</html>
